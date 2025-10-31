@@ -29,7 +29,7 @@
 
       <div class="oy-header__actions">
         <a href="#" class="oy-btn">로그인</a>
-        <a href="#" class="oy-btn oy-btn--primary">회원가입</a>
+        <a href="#" class="oy-btn">회원가입</a>
       </div>
 
     <!-- 네비게이션: 화면 가운데 정렬 -->
@@ -71,9 +71,20 @@
     <p class="oy-subtitle">민감성 기준 안전성 가중치 적용 · 광고 없는 객관적 추천</p>
 
     <!-- 제품 그리드 -->
-    <section id="productGrid" class="oy-grid">
-      <!-- JS가 카드 렌더링 -->
-    </section>
+  <section id="productGrid" class="oy-grid">
+    {% for item in top8 %}
+    <article class="card">
+      <div class="card__thumb">
+        <img src="{{ item.image }}" alt="{{ item.name }}" />
+      </div>
+      <div class="card__body">
+        <div class="card__brand">{{ item.brand }}</div>
+        <div class="card__name">{{ item.name }}</div>
+        <div class="card__meta">{{ item.meta }}</div>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
   </main>
 
   <!-- Footer -->

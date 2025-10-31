@@ -5,40 +5,44 @@ const qsa = (sel, el=document) => Array.from(el.querySelectorAll(sel));
 // 카드 렌더링
 function renderCards(items) {
   const grid = qs("#productGrid");
-  grid.innerHTML = items.map((it, idx) => `
-    <article class="card" data-skins="${it.skins.join(' ')}">
-      <div class="card__thumb">
-        <div class="card__rank"><b>${String(idx+1).padStart(2, "0")}</b> TOP</div>
-        <button class="card__like" aria-label="like">❤</button>
-        <span style="color:#cbd5e1;font-size:12px">이미지</span>
-      </div>
-      <div class="card__body">
-        <div class="card__brand">${it.brand}</div>
-        <div class="card__name">${it.name}</div>
-        <div class="card__tags">
-          ${it.badges.map(b => `<span class="badge ${b.includes('안전성') ? 'badge--green' : ''}">${b}</span>`).join('')}
+  grid.innerHTML = items.map((it, idx) => {
+    const imgSrc = it.image || "/static/images/placeholder.png"; // ✅ fallback
+    return `
+      <article class="card" data-skins="${it.skins.join(' ')}">
+        <div class="card__thumb">
+          <div class="card__rank"><b>${String(idx+1).padStart(2, "0")}</b> TOP</div>
+          <button class="card__like" aria-label="like">❤</button>
+          <img class="thumb-img" src="${imgSrc}" alt="${it.name}" loading="lazy" />
         </div>
-        <div class="card__meta">${it.meta}</div>
+        <div class="card__body">
+          <div class="card__brand">${it.brand}</div>
+          <div class="card__name">${it.name}</div>
+          <div class="card__tags">
+            ${it.badges.map(b => `<span class="badge ${b.includes('안전성') ? 'badge--green' : ''}">${b}</span>`).join('')}
+          </div>
+          <div class="card__meta">${it.meta}</div>
 
-        <div class="card__price">
-          <div class="price__sale">${it.price_sale}</div>
-          <div class="price__orig">${it.price_orig}</div>
-          <div class="price__rate">-${it.rate}</div>
-        </div>
+          <div class="card__price">
+            <div class="price__sale">${it.price_sale}</div>
+            <div class="price__orig">${it.price_orig}</div>
+            <div class="price__rate">-${it.rate}</div>
+          </div>
 
-        <div class="card__cta">
-          <button class="btn btn--cart">담기</button>
-          <button class="btn btn--ghost">비교</button>
+          <div class="card__cta">
+            <button class="btn btn--cart">담기</button>
+            <button class="btn btn--ghost">비교</button>
+          </div>
         </div>
-      </div>
-    </article>
-  `).join("");
+      </article>
+    `;
+  }).join("");
 
   // 좋아요 토글
   qsa(".card__like").forEach(btn =>
     btn.addEventListener("click", e => e.currentTarget.classList.toggle("is-active"))
   );
 }
+
 
 // 데이터 로드 + 필터
 async function init() {
