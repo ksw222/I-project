@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>성분 기반 비교 플랫폼 | MVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://use.fontawesome.com/releases/v5.2.0/js/all.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="oy-header">
+    <div class="oy-header__inner">
+      <div class="oy-header__logo">
+        <a href="/" style="text-decoration:none; color:inherit;">
+          INGREDIENT.DEV
+        </a>
+      </div>
+
+      <div class="oy-search">
+        <span id="search_icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+        <input type="text" placeholder="제품명 또는 성분(INCI)으로 검색" />
+        <button type="button" class="oy-search__btn">검색</button>
+      </div>
+
+      <div class="oy-header__actions">
+        <a href="#" class="oy-btn">로그인</a>
+        <a href="#" class="oy-btn oy-btn--primary">회원가입</a>
+      </div>
+
+    <!-- 네비게이션: 화면 가운데 정렬 -->
+    <nav class="oy-header__nav oy-nav--center" style="grid-column:1/-1">
+      <a class="is-active" href="#home">홈</a>
+      <a href="#ingredients">성분검색</a>
+      <a href="#compare">비교하기</a>
+      <a href="#encyclopedia">성분백과</a>
+      <a href="#barcode">참여하기(바코드)</a>
+    </nav>
+  </div>
+</header>
+
+  <!-- Toolbar (피부타입 탭 + 정렬) -->
+  <div class="oy-toolbar">
+    <div class="oy-toolbar__inner">
+      <div class="oy-tabs" id="skinTabs">
+        <button class="oy-tab is-selected" data-skin="all">전체</button>
+        <button class="oy-tab" data-skin="oily">지성</button>
+        <button class="oy-tab" data-skin="dry">건성</button>
+        <button class="oy-tab" data-skin="sensitive">민감성</button>
+        <button class="oy-tab" data-skin="combo">복합성</button>
+      </div>
+      <div class="oy-sort">
+        <label class="sr-only" for="sort">정렬</label>
+        <select id="sort">
+          <option value="rank">추천순</option>
+          <option value="sale">할인율 높은순</option>
+          <option value="price-asc">낮은 가격순</option>
+          <option value="price-desc">높은 가격순</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container -->
+  <main class="oy-container" id="home">
+    <h2 class="oy-title">순한 성분 기반 추천 Top 8</h2>
+    <p class="oy-subtitle">민감성 기준 안전성 가중치 적용 · 광고 없는 객관적 추천</p>
+
+    <!-- 제품 그리드 -->
+    <section id="productGrid" class="oy-grid">
+      <!-- JS가 카드 렌더링 -->
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="oy-footer">
+    <div class="oy-footer__inner">
+      <div>데이터 출처: 식약처, 소비자원, PubMed, 브랜드 공식 DB</div>
+      <div>
+        <a href="#barcode">바코드 등록</a>
+        <a href="#privacy">개인정보처리방침</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
