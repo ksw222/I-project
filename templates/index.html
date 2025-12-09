@@ -33,13 +33,74 @@
       </div>
 
     <!-- 네비게이션: 화면 가운데 정렬 -->
-    <nav class="oy-header__nav oy-nav--center" style="grid-column:1/-1">
+    <!-- <nav class="oy-header__nav oy-nav--center" style="grid-column:1/-1">
       <a class="is-active" href="#home">홈</a>
       <a href="#ingredients">성분검색</a>
       <a href="#compare">비교하기</a>
       <a href="#encyclopedia">성분백과</a>
       <a href="#barcode">참여하기(바코드)</a>
+    </nav> -->
+    <nav class="oy-header__nav oy-nav--center" style="grid-column:1/-1">
+      <ul class="nav">
+        <!-- 홈 -->
+        <li class="nav__item"><a class="nav__link is-active" href="/">홈</a></li>
+
+        <!-- 제품 -->
+        <li class="nav__item nav__has-dropdown">
+          <button class="nav__link" aria-expanded="false">제품</button>
+          <div class="nav__dropdown" role="menu">
+            <a role="menuitem" href="/products">전체제품</a>
+
+            <div class="nav__group">
+              <div class="nav__group-title">피부타입별</div>
+              <div class="nav__group-row">
+                <a role="menuitem" href="/products?skin=oily">지성</a>
+                <a role="menuitem" href="/products?skin=dry">건성</a>
+                <a role="menuitem" href="/products?skin=sensitive">민감</a>
+                <a role="menuitem" href="/products?skin=combo">복합</a>
+              </div>
+            </div>
+
+            <a role="menuitem" href="/brands">브랜드별</a>
+          </div>
+        </li>
+
+        <!-- 성분 -->
+        <li class="nav__item nav__has-dropdown">
+          <button class="nav__link" aria-expanded="false">성분</button>
+          <div class="nav__dropdown" role="menu">
+            <a role="menuitem" href="/ingredients/search">성분검색</a>
+            <a role="menuitem" href="/ingredients/encyclopedia">성분백과</a>
+            <a role="menuitem" href="/ingredients/caution">주의성분·알레르기</a>
+
+            <div class="nav__group">
+              <div class="nav__group-title">성분 키워드</div>
+              <div class="nav__group-row">
+                <a role="menuitem" href="/ingredients/tags?tag=whitening">미백</a>
+                <a role="menuitem" href="/ingredients/tags?tag=soothing">진정</a>
+                <a role="menuitem" href="/ingredients/tags?tag=moisture">보습</a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- 비교하기 -->
+        <li class="nav__item">
+          <a class="nav__link" href="/compare">비교하기</a>
+        </li>
+
+        <!-- 스토리 -->
+        <li class="nav__item nav__has-dropdown">
+          <button class="nav__link" aria-expanded="false">스토리</button>
+          <div class="nav__dropdown" role="menu">
+            <a role="menuitem" href="/stories/brand">브랜드 이야기</a>
+            <a role="menuitem" href="/stories/experts">전문가 칼럼</a>
+            <a role="menuitem" href="/stories/reviews">사용자 후기·체험기</a>
+          </div>
+        </li>
+      </ul>
     </nav>
+
   </div>
 </header>
 
@@ -92,7 +153,6 @@
     <div class="oy-footer__inner">
       <div>데이터 출처: 식약처, 소비자원, PubMed, 브랜드 공식 DB</div>
       <div>
-        <a href="#barcode">바코드 등록</a>
         <a href="#privacy">개인정보처리방침</a>
         <a href="#about">About</a>
       </div>

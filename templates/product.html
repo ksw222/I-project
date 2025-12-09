@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>제품 | INGREDIENT.DEV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://use.fontawesome.com/releases/v5.2.0/js/all.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="oy-header">
+    <div class="oy-header__inner">
+      <div class="oy-header__logo">
+        <a href="/" style="text-decoration:none; color:inherit;">
+          INGREDIENT.DEV
+        </a>
+      </div>
+
+      <div class="oy-search">
+        <span id="search_icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+        <input type="text" placeholder="제품명 또는 성분(INCI)으로 검색" />
+        <button type="button" class="oy-search__btn">검색</button>
+      </div>
+
+      <div class="oy-header__actions">
+        <a href="#" class="oy-btn">로그인</a>
+        <a href="#" class="oy-btn">회원가입</a>
+      </div>
+
+      <!-- Nav -->
+      <nav class="oy-header__nav oy-nav--center" style="grid-column:1/-1">
+        <ul class="nav">
+          <li class="nav__item"><a class="nav__link" href="/">홈</a></li>
+          <li class="nav__item"><a class="nav__link is-active" href="/products">제품</a></li>
+          <li class="nav__item"><a class="nav__link" href="/ingredients/search">성분</a></li>
+          <li class="nav__item"><a class="nav__link" href="/compare">비교하기</a></li>
+          <li class="nav__item"><a class="nav__link" href="/stories/brand">스토리</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="oy-container">
+    <h2 class="oy-title">전체 제품</h2>
+    <p class="oy-subtitle">피부 타입 · 효능 · 브랜드별로 탐색할 수 있는 제품 리스트입니다.</p>
+
+    <!-- 필터 영역 (나중에 JS/폼 연결 예정) -->
+    <div class="oy-toolbar">
+      <div class="oy-toolbar__inner">
+        <div class="oy-tabs">
+          <button class="oy-tab is-selected">전체</button>
+          <button class="oy-tab">지성</button>
+          <button class="oy-tab">건성</button>
+          <button class="oy-tab">민감성</button>
+          <button class="oy-tab">복합성</button>
+        </div>
+        <div class="oy-sort">
+          <label class="sr-only" for="prod-sort">정렬</label>
+          <select id="prod-sort">
+            <option value="recommend">추천순</option>
+            <option value="price-asc">낮은 가격순</option>
+            <option value="price-desc">높은 가격순</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 제품 그리드 -->
+    <section class="oy-grid">
+      {% for item in products %}
+      <article class="card">
+        <div class="card__thumb">
+          <img src="{{ item.image }}" alt="{{ item.name }}" />
+        </div>
+        <div class="card__body">
+          <div class="card__brand">{{ item.brand }}</div>
+          <div class="card__name">{{ item.name }}</div>
+          <div class="card__meta">{{ item.meta }}</div>
+        </div>
+      </article>
+      {% endfor %}
+      {% if not products %}
+      <p>표시할 제품이 없습니다. 나중에 백엔드 연동 후 리스트가 채워질 예정입니다.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="oy-footer">
+    <div class="oy-footer__inner">
+      <div>데이터 출처: 식약처, 소비자원, PubMed, 브랜드 공식 DB</div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

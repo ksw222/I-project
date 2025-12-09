@@ -83,6 +83,63 @@ body{
   content:""; position:absolute; left:0; right:0; bottom:-8px; height:2px; background: var(--oy-green);
 }
 
+/* ===== Dropdown Navigation ===== */
+.nav { display:flex; align-items:center; gap: 22px; }
+.nav__item { position: relative; }
+.nav__link {
+  padding: 8px 6px;
+  color: var(--oy-gray-700);
+  font-weight: 500;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.nav__link:hover { color: var(--oy-black); }
+.nav__link.is-active { color: var(--oy-black); }
+.nav__item.nav__has-dropdown > .nav__link::after{
+  content:"";
+  display:inline-block; margin-left:6px; width: 8px; height: 8px;
+  border-right: 2px solid var(--oy-gray-500);
+  border-bottom: 2px solid var(--oy-gray-500);
+  transform: rotate(45deg) translateY(-1px);
+}
+
+/* Dropdown panel */
+.nav__dropdown{
+  position: absolute; top: calc(100% + 12px); left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 280px; max-width: 560px;
+  background: #fff; border: 1px solid var(--oy-gray-200);
+  border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  padding: 12px; display: grid; gap: 8px;
+  opacity: 0; pointer-events: none; transition: .15s ease;
+  z-index: 60;
+}
+.nav__dropdown a{
+  display: block; padding: 8px 10px; border-radius: 8px;
+  color: var(--oy-gray-800);
+}
+.nav__dropdown a:hover{ background: var(--oy-gray-100); }
+
+/* Grouped rows inside dropdown */
+.nav__group{ padding: 6px 0 4px; }
+.nav__group-title{
+  font-size: 12px; color: var(--oy-gray-600); margin: 4px 2px 6px;
+}
+.nav__group-row{
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.nav__group-row a{
+  background: var(--oy-gray-100);
+  border: 1px solid var(--oy-gray-200);
+  padding: 6px 10px; border-radius: 999px;
+}
+
+/* Open on hover/focus (desktop) */
+.nav__item.nav__has-dropdown:hover .nav__dropdown,
+.nav__item.nav__has-dropdown:focus-within .nav__dropdown{
+  opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0);
+}
 
 
 /* 오른쪽 버튼 */
@@ -255,3 +312,40 @@ body{
 }
 .oy-footer a{ color: var(--oy-gray-700); text-decoration:none; margin-left:12px; }
 
+/* 브랜드 소개 페이지 */
+/* ===== 브랜드 이야기 전용(공통 토큰 재사용) ===== */
+
+/* Hero */
+.oy-hero { position: relative; height: 44vh; min-height: 280px; }
+.oy-hero__bg { width:100%; height:100%; object-fit: cover; filter: brightness(.5); }
+.oy-hero__text {
+  position:absolute; inset:0; display:grid; place-items:center; text-align:center; color:#fff;
+}
+
+/* 섹션 */
+.oy-section { padding: 42px 0; border-bottom: 1px solid var(--oy-gray-200); }
+.oy-section__title { font-size: 22px; font-weight: 800; margin: 0 0 12px; }
+.oy-h3 { margin: 18px 0 8px; font-size: 16px; font-weight: 800; color: var(--oy-gray-800); }
+.oy-list { margin: 0 0 10px 0; padding-left: 16px; }
+.oy-list > li { margin: 6px 0; list-style: disc; }
+
+/* 2열 박스 */
+.oy-columns { display:flex; gap: 16px; flex-wrap: wrap; margin: 10px 0 14px; }
+.oy-col { flex:1 1 280px; border:1px solid var(--oy-gray-200); border-radius: var(--radius);
+  padding: 14px; background:#fff; }
+
+/* 가치 카드 */
+.oy-values { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px; padding:0; margin:12px 0 0; }
+.oy-values li { list-style:none; border:1px solid var(--oy-gray-200); border-radius:8px; padding:12px; background:var(--oy-gray-100); }
+
+/* 목차(상단 고정 X, 컨테이너 내 단순 링크) */
+.oy-toc { padding-top: 18px; padding-bottom: 0; }
+.oy-toc__list { display:flex; gap: 12px; flex-wrap: wrap; }
+.oy-toc__list a { padding:8px 10px; border:1px solid var(--oy-gray-300); border-radius:999px; background:#fff; color:var(--oy-gray-700); }
+.oy-toc__list a:hover { background: var(--oy-gray-100); }
+
+/* 반응형 */
+@media (max-width: 720px){
+  .oy-values { grid-template-columns: 1fr; }
+  .oy-hero { height: 36vh; }
+}

@@ -76,4 +76,72 @@ async function init() {
   });
 }
 
+// Dropdown toggle (mobile & a11y)
+(function () {
+  const items = document.querySelectorAll('.nav__item.nav__has-dropdown > .nav__link');
+
+  items.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      // 토글
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      closeAll(); // 다른 드롭다운 닫기
+      btn.setAttribute('aria-expanded', String(!expanded));
+      const panel = btn.parentElement.querySelector('.nav__dropdown');
+      if (panel) {
+        panel.style.opacity = expanded ? '0' : '1';
+        panel.style.pointerEvents = expanded ? 'none' : 'auto';
+        panel.style.transform = expanded
+          ? panel.style.transform.replace(' translateY(0)', ' translateY(-6px)')
+          : panel.style.transform.replace(' translateY(-6px)', ' translateY(0)');
+      }
+      e.stopPropagation();
+    });
+  });
+
+  // 바깥 클릭/ESC 닫기
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+  });
+
+  function closeAll() {
+    document.querySelectorAll('.nav__item.nav__has-dropdown > .nav__link[aria-expanded="true"]')
+      .forEach(openBtn => openBtn.setAttribute('aria-expanded', 'false'));
+    document.querySelectorAll('.nav__dropdown').forEach(p => {
+      p.style.opacity = '0';
+      p.style.pointerEvents = 'none';
+      // translateX 값은 그대로 두고 Y만 살짝 올려서 숨김
+      if (!p.style.transform.includes('translateY')) {
+        p.style.transform += ' translateY(-6px)';
+      } else {
+        p.style.transform = p.style.transform.replace(' translateY(0)', ' translateY(-6px)');
+      }
+    });
+  }
+})();
+
+// Smooth anchor
+document.querySelectorAll('.oy-toc__list a').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    const id = a.getAttribute('href');
+    if (id.startsWith('#')) {
+      e.preventDefault();
+      document.querySelector(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+});
+
+async function init() {
+  // ✅ 홈(index.html)에만 작동하도록
+  const grid = document.querySelector("#productGrid");
+  if (!grid) return;
+
+  const res = await fetch("/api/top8");
+  const { items } = await res.json();
+  renderCards(items);
+  // ...
+}
+
+
+
 init();

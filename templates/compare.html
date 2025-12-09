@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>비교하기 | INGREDIENT.DEV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://use.fontawesome.com/releases/v5.2.0/js/all.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="oy-header">
+    <div class="oy-header__inner">
+      <div class="oy-header__logo">
+        <a href="/" style="text-decoration:none; color:inherit;">
+          INGREDIENT.DEV
+        </a>
+      </div>
+
+      <div class="oy-search">
+        <span id="search_icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+        <input type="text" placeholder="비교할 제품을 검색해 담아보세요" />
+        <button type="button" class="oy-search__btn">검색</button>
+      </div>
+
+      <div class="oy-header__actions">
+        <a href="#" class="oy-btn">로그인</a>
+        <a href="#" class="oy-btn">회원가입</a>
+      </div>
+
+      <!-- Nav -->
+      <nav class="oy-header__nav oy-nav--center" style="grid-column:1/-1">
+        <ul class="nav">
+          <li class="nav__item"><a class="nav__link" href="/">홈</a></li>
+          <li class="nav__item"><a class="nav__link" href="/products">제품</a></li>
+          <li class="nav__item"><a class="nav__link" href="/ingredients/search">성분</a></li>
+          <li class="nav__item"><a class="nav__link is-active" href="/compare">비교하기</a></li>
+          <li class="nav__item"><a class="nav__link" href="/stories/brand">스토리</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="oy-container">
+    <h2 class="oy-title">제품 비교하기</h2>
+    <p class="oy-subtitle">최대 4개까지 제품을 선택해 성분·안전등급·가격을 한눈에 비교합니다.</p>
+
+    <!-- 비교 테이블 영역 -->
+    <section class="compare-table">
+      <div class="compare-table__inner">
+        {% for p in compare_list %}
+        <div class="compare-col card">
+          <div class="card__thumb">
+            <img src="{{ p.image }}" alt="{{ p.name }}" />
+          </div>
+          <div class="card__body">
+            <div class="card__brand">{{ p.brand }}</div>
+            <div class="card__name">{{ p.name }}</div>
+            <div class="card__meta">
+              성분 수: {{ p.ingredient_count or "정보 없음" }}개<br/>
+              안전등급: {{ p.safety or "N/A" }}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+
+        {% if not compare_list %}
+        <p>아직 비교할 제품이 없습니다. 제품 페이지에서 “비교하기 담기” 버튼을 만들어 연동할 수 있습니다.</p>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="oy-footer">
+    <div class="oy-footer__inner">
+      <div>데이터 출처: 식약처, 소비자원, PubMed, 브랜드 공식 DB</div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

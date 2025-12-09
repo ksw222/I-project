@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>성분 | INGREDIENT.DEV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://use.fontawesome.com/releases/v5.2.0/js/all.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="oy-header">
+    <div class="oy-header__inner">
+      <div class="oy-header__logo">
+        <a href="/" style="text-decoration:none; color:inherit;">
+          INGREDIENT.DEV
+        </a>
+      </div>
+
+      <div class="oy-search">
+        <span id="search_icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+        <input type="text" placeholder="성분명(INCI)으로 검색" />
+        <button type="button" class="oy-search__btn">검색</button>
+      </div>
+
+      <div class="oy-header__actions">
+        <a href="#" class="oy-btn">로그인</a>
+        <a href="#" class="oy-btn">회원가입</a>
+      </div>
+
+      <!-- Nav -->
+      <nav class="oy-header__nav oy-nav--center" style="grid-column:1/-1">
+        <ul class="nav">
+          <li class="nav__item"><a class="nav__link" href="/">홈</a></li>
+          <li class="nav__item"><a class="nav__link" href="/products">제품</a></li>
+          <li class="nav__item"><a class="nav__link is-active" href="/ingredients/search">성분</a></li>
+          <li class="nav__item"><a class="nav__link" href="/compare">비교하기</a></li>
+          <li class="nav__item"><a class="nav__link" href="/stories/brand">스토리</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="oy-container">
+    <h2 class="oy-title">성분 검색</h2>
+    <p class="oy-subtitle">INCI 이름, 효능 키워드, 안전등급으로 성분을 탐색해 보세요.</p>
+
+    <!-- 간단한 필터/검색 안내 (나중에 JS 연결 가능) -->
+    <div class="oy-toolbar">
+      <div class="oy-toolbar__inner">
+        <div class="oy-tabs">
+          <button class="oy-tab is-selected">전체</button>
+          <button class="oy-tab">미백</button>
+          <button class="oy-tab">진정</button>
+          <button class="oy-tab">보습</button>
+        </div>
+        <div class="oy-sort">
+          <label class="sr-only" for="ing-sort">정렬</label>
+          <select id="ing-sort">
+            <option value="name">가나다순</option>
+            <option value="safety">안전등급 높은순</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 성분 리스트 -->
+    <section class="oy-grid">
+      {% for ing in ingredients %}
+      <article class="card">
+        <div class="card__body">
+          <div class="card__name">{{ ing.name }}</div>
+          <div class="card__meta">
+            안전등급 {{ ing.safety }} / 효능: {{ ing.effects or "정보 준비중" }}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+      {% if not ingredients %}
+      <p>표시할 성분이 없습니다. 나중에 성분 DB 연동 후 자동으로 채워질 예정입니다.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="oy-footer">
+    <div class="oy-footer__inner">
+      <div>데이터 출처: 식약처, 소비자원, PubMed, 브랜드 공식 DB</div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
